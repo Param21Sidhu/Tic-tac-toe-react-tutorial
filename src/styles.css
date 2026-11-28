@@ -82,7 +82,9 @@ body {
 }
 .game {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  align-items: center;
+   justify-content: center;
 }
 
 .game-info {
