@@ -1,96 +1,266 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: sans-serif;
-  margin: 20px;
-  padding: 0;
-}
-
-h1 {
-  margin-top: 0;
-  font-size: 22px;
-}
-
-h2 {
-  margin-top: 0;
-  font-size: 20px;
-}
-
-h3 {
-  margin-top: 0;
-  font-size: 18px;
-}
-
-h4 {
-  margin-top: 0;
-  font-size: 16px;
-}
-
-h5 {
-  margin-top: 0;
-  font-size: 14px;
-}
-
-h6 {
-  margin-top: 0;
-  font-size: 12px;
-}
-
-code {
-  font-size: 1.2em;
-}
-
-ul {
-  padding-inline-start: 20px;
-}
+/* =========================
+   Global Styles
+========================= */
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: sans-serif;
-  margin: 20px;
+  margin: 0;
   padding: 0;
+  font-family: Arial, sans-serif;
+  background: #fff5c2;
+  color: #302710;
 }
 
-.square {
-  background: #fff;
-  border: 1px solid #999;
-  float: left;
-  font-size: 24px;
-  font-weight: bold;
-  line-height: 34px;
-  height: 34px;
-  margin-right: -1px;
-  margin-top: -1px;
-  padding: 0;
-  text-align: center;
-  width: 34px;
+button,
+select {
+  font-family: inherit;
 }
 
-.board-row:after {
-  clear: both;
-  content: '';
-  display: table;
-}
 
-.status {
-  margin-bottom: 10px;
-}
+/* =========================
+   Game Layout
+========================= */
+
 .game {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-   justify-content: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 30px 16px;
 }
+
+
+/* =========================
+   Board Container
+========================= */
+
+.board-container {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  background: #fffdf5;
+  border: 2px solid #ffffff;
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  box-shadow: 0 12px 40px #9e78001a;
+}
+
+
+/* =========================
+   Board Header
+========================= */
+
+.board-header {
+  text-align: center;
+}
+
+.board-header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.board-header p {
+  font-size: 14px;
+  color: #8c793c;
+  margin: 10px 0 0;
+}
+
+
+/* =========================
+   Difficulty Dropdown
+========================= */
+
+.difficulty-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  height: 100px;
+}
+
+.difficulty-container label {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.difficulty-container select {
+  width: 160px;
+  padding: 12px;
+  border: 2px solid #e8d28b;
+  border-radius: 10px;
+  background: #fff9e4;
+  color: #302710;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.difficulty-container select:hover {
+  border-color: #d4a017;
+  background: #fff0b3;
+}
+
+.difficulty-container select:focus {
+  border-color: #d4a017;
+}
+
+
+/* =========================
+   Game Status
+========================= */
+
+.status {
+  background: #ffeb9b;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+/* =========================
+   Tic Tac Toe Board
+========================= */
+
+.board-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.square {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff9e4;
+  border: 2px solid #e8d28b;
+  border-radius: 16px;
+
+  font-size: 52px;
+  font-weight: 800;
+  color: #302710;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.square:hover {
+  background: #ffedab;
+  border-color: #d4a017;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px #d4a01726;
+}
+
+.square:active {
+  transform: scale(0.95);
+}
+
+.square.x {
+  color: #bc8611;
+}
+
+.square.o {
+  color: #34312a;
+}
+
+.square.winning {
+  background: #c9e9b5;
+  border-color: #82b65c;
+}
+
+
+/* =========================
+   Player Information
+========================= */
+
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 5px;
+}
+
+.player-x {
+  color: #bc8611;
+}
+
+.player-o {
+  color: #34312a;
+}
+
+
+/* =========================
+   Move History
+========================= */
 
 .game-info {
-  margin-left: 20px;
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  background: #fffdf5;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #9e78001a;
 }
 
+.game-info ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.game-info button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e8d28b;
+  border-radius: 10px;
+  background: #fff5c2;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.game-info button:hover {
+  background: #ffdf66;
+}
+
+
+/* =========================
+   Main Screen
+========================= */
 
 .main-screen {
   display: flex;
@@ -98,19 +268,23 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  gap: 20px;
+  gap: 25px;
+  padding: 20px;
 }
 
 .main-screen h1 {
-  font-size: 50px;
-  margin: 0;
+  font-size: clamp(36px, 8vw, 60px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+  margin: 0 0 20px;
 }
 
 .main-screen button {
   width: 280px;
   padding: 18px;
-  background-color: #ffcc00;
-  color: black;
+  background: #ffcc00;
+  color: #302710;
   border: 3px solid white;
   border-radius: 15px;
   font-size: 22px;
@@ -121,19 +295,43 @@ body {
   transition: all 0.2s ease;
 }
 
-/* Hover animation */
 .main-screen button:hover {
   transform: translateY(-5px) scale(1.05);
-  background-color: #ffdd33;
+  background: #ffdd33;
   box-shadow: 0 10px 20px #ffcc0066;
 }
 
-/* Click animation */
 .main-screen button:active {
   transform: translateY(4px) scale(0.97);
   box-shadow: 0 2px 0 #b38f00;
 }
 
-body {
-  margin: 0;
+
+/* =========================
+   Mobile Responsive
+========================= */
+
+@media (max-width: 480px) {
+  .board-container {
+    padding: 18px;
+  }
+
+  .board-header h1 {
+    font-size: 28px;
+  }
+
+  .square {
+    font-size: 40px;
+  }
+
+  .player-info {
+    font-size: 12px;
+  }
+}
+.settings-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  background-color: transparent;
 }

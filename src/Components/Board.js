@@ -44,7 +44,7 @@ export function Board({xIsNext , squares , onPlay , gameType , currentMove}) {
 
      //
   }
-}, [currentMove, gameType , squares]);
+}, [currentMove, gameType , squares , gameMode]);
 
 
 
@@ -89,7 +89,11 @@ export function Board({xIsNext , squares , onPlay , gameType , currentMove}) {
         <Square
           key={index}
           value={squares[index]}
-          onSquareClick={() => handleClick(index)}
+          onSquareClick={() => {
+             if (gameType === "pvc" && (!gameMode || !xIsNext)) {
+               return; }
+               
+            handleClick(index)}}
           isWinning ={winner && winner.indices.includes(index)}
         /> 
       );
@@ -104,16 +108,46 @@ export function Board({xIsNext , squares , onPlay , gameType , currentMove}) {
 
 
 
-  return(
-    <>{gameType === "pvc" && !gameMode
-    ? <div>Please choose the difficulty</div>
-    : null
-}
-    <div className="status">{status}</div>
-    
-    {rows}
+  return (
+  <div className="board-container">
 
-   {gameType === "pvc" && <ModeSelect handleDifficulty = {setgameMode}/>}
-  </>
-  );
+    <div className="board-header">
+      <h1>TIC TAC TOE</h1>
+
+      <p>
+        {gameType === "pvc"
+          ? "Player vs Computer"
+          : "Player vs Player"}
+      </p>
+    </div>
+
+    {gameType === "pvc" && (
+      <div className="difficulty-container">
+        <label>Difficulty</label>
+        <ModeSelect handleDifficulty={setgameMode} />
+      </div>
+    )}
+
+    <div className="status">
+      {gameType === "pvc" && !gameMode
+        ? "Please choose the difficulty"
+        : status}
+    </div>
+
+    <div className="board-grid">
+      {rows}
+    </div>
+
+    <div className="player-info">
+      <span className="player-x">
+        X — Player 1
+      </span>
+
+      <span className="player-o">
+        O — {gameType === "pvc" ? "Computer" : "Player 2"}
+      </span>
+    </div>
+
+  </div>
+);
 }
