@@ -1,8 +1,52 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { calculateWinner } from '../utils/calculateWinner';
 import Square from './Square';
+import { easyMode } from '../utils/easyMode';
+import ModeSelect from './ModeSelect';
+import { hardMode } from '../utils/hardMode';
 
-export function Board({xIsNext , squares , onPlay}) {
+export function Board({xIsNext , squares , onPlay , gameType , currentMove}) {
+
+  const [gameMode, setgameMode] = useState(null);
+  
+   useEffect(() => {
+  if (currentMove % 2 !== 0 && gameType === "pvc") {
+      
+     
+    //easy Mode
+    if(gameMode === "easy")
+    {
+    
+     const timer = setTimeout(() => {
+      const randInd = easyMode(squares);
+      handleClick(randInd);
+    }, 400);
+     return () => clearTimeout(timer);
+    
+    }
+
+    else if(gameMode === "hard")
+    {
+      const timer = setTimeout(() => {
+      const randInd = hardMode(squares);
+      handleClick(randInd);
+    }, 400);
+     return () => clearTimeout(timer);
+
+
+    }
+    else
+    {
+      
+    }
+
+
+
+     //
+  }
+}, [currentMove, gameType , squares]);
+
+
 
 
   function handleClick(i) {
@@ -61,25 +105,15 @@ export function Board({xIsNext , squares , onPlay}) {
 
 
   return(
-    <>
+    <>{gameType === "pvc" && !gameMode
+    ? <div>Please choose the difficulty</div>
+    : null
+}
     <div className="status">{status}</div>
-    {/* <div className="board-row">
-     <Square  value={squares[0]} onSquareClick={ () => handleClick(0)}/>
-     <Square value={squares[1]}  onSquareClick={ () => handleClick(1)}/>
-     <Square value={squares[2]}  onSquareClick={ () => handleClick(2)}/>
-
-    </div>
-  <div className="board-row">
-     <Square value={squares[3]}  onSquareClick={ () => handleClick(3)}/>
-     <Square value={squares[4]}  onSquareClick={ () => handleClick(4)}/>
-     <Square value={squares[5]}  onSquareClick={ () => handleClick(5)}/>
-    </div>
-    <div className="board-row">
-     <Square value={squares[6]}  onSquareClick={ () => handleClick(6)}/>
-     <Square value={squares[7]}  onSquareClick={ () => handleClick(7)}/>
-     <Square value={squares[8]}  onSquareClick={ () => handleClick(8)}/>
-    </div> */}
+    
     {rows}
+
+   {gameType === "pvc" && <ModeSelect handleDifficulty = {setgameMode}/>}
   </>
   );
 }

@@ -90,3 +90,50 @@ body {
 .game-info {
   margin-left: 20px;
 }
+
+
+.main-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+.main-screen h1 {
+  font-size: 50px;
+  margin: 0;
+}
+
+.main-screen button {
+  width: 280px;
+  padding: 18px;
+  background-color: #ffcc00;
+  color: black;
+  border: 3px solid white;
+  border-radius: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+
+  box-shadow: 0 6px 0 #b38f00;
+  transition: all 0.2s ease;
+}
+
+/* Hover animation */
+.main-screen button:hover {
+  transform: translateY(-5px) scale(1.05);
+  background-color: #ffdd33;
+  box-shadow: 0 10px 20px #ffcc0066;
+}
+
+/* Click animation */
+.main-screen button:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow: 0 2px 0 #b38f00;
+}
+
+body {
+  margin: 0;
+}

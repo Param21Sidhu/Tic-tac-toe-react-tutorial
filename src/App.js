@@ -1,52 +1,27 @@
 import { useState } from 'react';
-import { Board } from './Components/Board';
+import Game from './Components/Game';
+import MainScreen from './Components/MainScreen';
+import { useEffect } from 'react';
 
-export default function Game(){
-   
-  const [history, setHistory] = useState([Array(9).fill(null)]);
-  const [currentMove, setCurrentMove] = useState(0);
-  const currentSquares = history[currentMove];
-  const xIsNext = currentMove % 2 === 0;
+export default function App(){
+  const [playerSel, setPlayerSel] = useState(null);
 
-  function handlePlay(nextSquares)
-  {
-    const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
-     setHistory(nextHistory);
-     setCurrentMove(nextHistory.length - 1);
-    
+  function handlePlayerSel(plaSel){
+     setPlayerSel(plaSel);
   }
-    function jumpTo(nextMove) {
-    setCurrentMove(nextMove);
-   
-  }
-  
-   const moves = history.map((squares, move) => {
-    let description;
-    if (move > 0) {
-      description = 'Go to move #' + move;
-    } else {
-      description = 'Go to game start';
-    }
-    return (
-      <li key={move}>
-        <button onClick={() => jumpTo(move)}>{description}</button>
-      </li>
-    );
-  });
+
+
   return(
-     <div className="game">
-      <div style={{fontSize: "40px" }}>  
-        Move No. : {currentMove}
-        
-      </div>
-      <br></br>
-      <div className="game-board">
-        <Board  xIsNext={xIsNext} squares = {currentSquares} onPlay = {handlePlay}/>
-      </div>
-      <div className="game-info">
-        <ol>{moves}</ol>
-      </div>
+    <>
+      {
+        playerSel ? (
+        <Game  gameType={playerSel}/> )
+        : (
+           <MainScreen handlePlayerSel={handlePlayerSel} />
+        )
+      }
+     
 
-    </div>
+    </>
   )
 }
